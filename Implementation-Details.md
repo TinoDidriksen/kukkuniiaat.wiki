@@ -90,7 +90,7 @@ The `<s1>...</s1>` tag is explained below.
 ### Google Docs and Microsoft Word (GASMSO)
 * Available from Git https://github.com/GrammarSoft/proofing-gasmso as open source under the GPLv3 license
 * Live for Google Docs at https://chrome.google.com/webstore/detail/kukkuniiaat/llbddkfhjlnlkmjegopnaiaifnbodgcd
-* Pending verification for Microsoft Office
+* Live for Microsoft Word at https://appsource.microsoft.com/product/office/WA104382089
 * Stream format documentation: https://github.com/GrammarSoft/proofing-gasmso/wiki/Backend-Stream-Format
 
 The GASMSO frontend sends multiple whole paragraphs to the HTTP service. In order to keep track of which segments belong where, each paragraph is wrapped in `s`-tags, e.g. `<s1>...</s1> <s2>...</s2>`. The returned data is a verticalized and annotated version of the input. Each token is on a line of its own, and if there are any error markings then they are followed by a single tab character. Error type markings are `@-prefixed`, and spelling corrections are `<R:...>` tags. Greenlandic currently only has 2 error types: `@spell` for errors with corrections, and `@unknown` for errors where no corrections can be found. Having the whole text in the output helps with matching the text to the source, as opposed to offsets which vary wildly.
